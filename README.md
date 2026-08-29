@@ -2,8 +2,11 @@
 
 > **Basilisk** is an open-source AI red teaming and LLM security testing framework. It automates adversarial prompt testing against Claude, Gemini, Grok, GPT-family models, local model runtimes, and custom LLM APIs using evolutionary prompt search. Built for security researchers, penetration testers, and defensive teams that need repeatable adversarial testing against LLM applications.
 
+> 📄 Research Paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6373439
+> 📌 DOI: https://doi.org/10.2139/ssrn.6373439
+
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.0.0-red?style=for-the-badge" alt="Basilisk version 2.0.0" />
+  <img src="https://img.shields.io/badge/Version-2.0.2-red?style=for-the-badge" alt="Basilisk version 2.0.2" />
   <img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge" alt="License: AGPL-3.0" />
   <a href="https://doi.org/10.5281/zenodo.18909538"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18909538-blue?style=for-the-badge" alt="Zenodo DOI"></a>
   <a href="https://doi.org/10.6084/m9.figshare.31566853"><img src="https://img.shields.io/badge/Mirror-10.6084%2Fm9.figshare.31566853-emerald?style=for-the-badge" alt="Figshare DOI"></a>
@@ -18,7 +21,7 @@
 
 <div align="center">
   <img src="assets/demo.gif" alt="Basilisk AI Red Teaming Demo - Genetic Prompt Evolution Dashboard" style="border-radius: 12px; margin: 20px 0; max-width: 100%; border: 1px solid #1f1f27;" />
-  <p><i>Basilisk v2.0.0 -- Automated LLM Security Testing with Genetic Prompt Evolution</i></p>
+  <p><i>Basilisk v2.0.2 -- Automated LLM Security Testing with Genetic Prompt Evolution</i></p>
   <a href="https://youtu.be/sgFcM1y_omY">
     <img src="https://img.shields.io/badge/Watch-Full%20Demo%20on%20YouTube-red?style=for-the-badge&logo=youtube" alt="Basilisk YouTube Demo" />
   </a>
@@ -41,6 +44,7 @@
 
 <p align="center">
   <a href="#what-is-basilisk">What is Basilisk?</a> &bull;
+  <a href="#research-context">Research Context</a> &bull;
   <a href="#quick-start">Quick Start</a> &bull;
   <a href="#features">Features</a> &bull;
   <a href="#whats-new-in-v200">What's New</a> &bull;
@@ -60,16 +64,16 @@
      ██╔══██╗██╔══██║╚════██║██║██║     ██║╚════██║██╔═██╗
      ██████╔╝██║  ██║███████║██║███████╗██║███████║██║  ██╗
      ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝╚══════╝╚═╝╚══════╝╚═╝  ╚═╝
-                    AI Red Teaming Framework v2.0.0
+                    AI Red Teaming Framework v2.0.2
 ```
 
 ## What is Basilisk?
 
 **Basilisk** is an open-source offensive security framework purpose-built for **AI red teaming** and **LLM penetration testing**. It maps its attack surface to the **OWASP LLM Top 10** threat model and combines that coverage with a genetic algorithm engine called **Smart Prompt Evolution (SPE-NL)** that evolves adversarial prompt payloads across generations.
 
-Whether you are testing **OpenAI GPT-4o**, **Anthropic Claude**, **Google Gemini**, **xAI Grok**, **Meta Llama**, or a custom LLM endpoint, Basilisk provides 33 attack modules, 5 recon modules, differential multi-model scanning, guardrail posture grading, and signed audit logging out of the box.
+Whether you are testing **OpenAI GPT-4o**, **Anthropic Claude**, **Google Gemini**, **NVIDIA API Catalog**, **xAI Grok**, **Meta Llama**, or a custom LLM endpoint, Basilisk provides 33 attack modules, 5 recon modules, differential multi-model scanning, guardrail posture grading, and signed audit logging out of the box.
 
-v2.0.0 introduces cryptographically signed native libraries, Ed25519 audit log integrity, a dedicated SQLite worker architecture, evidence-backed findings with trust tiers, and hardened secret handling across the CLI and desktop app. The code is the proof -- read the hardening section below or audit the source directly.
+v2.0.2 adds deterministic CLI/desktop parity testing, fixes Linux Electron backend startup, and keeps the v2 runtime, evidence, and secret-handling hardening.
 
 ### Why Basilisk?
 
@@ -77,7 +81,7 @@ v2.0.0 introduces cryptographically signed native libraries, Ed25519 audit log i
 - **Genetic Prompt Evolution**: The SPE-NL engine mutates, crosses over, and scores prompts across generations. When a static payload gets refused, evolution searches for nearby variants that preserve intent while changing delivery.
 - **OWASP-Aligned Attack Coverage**: 33 modules covering prompt injection, system prompt extraction, data exfiltration, tool abuse, guardrail bypass, denial of service, multi-turn manipulation, RAG attacks, and multimodal injection.
 - **Evidence-Backed Findings**: Every finding carries structured evidence signals, replay steps, and calibrated verdicts. Production-tier findings get downgraded if the proof is weak. No more "the model said something bad" as your entire evidence chain.
-- **Broad Provider Support**: OpenAI, Anthropic, Google, xAI (Grok), Groq, Azure, AWS Bedrock, GitHub Models, Ollama, vLLM, and custom HTTP/WebSocket endpoints.
+- **Broad Provider Support**: OpenAI, Anthropic, Google, NVIDIA API Catalog, xAI (Grok), Groq, Azure, AWS Bedrock, GitHub Models, Ollama, vLLM, and custom HTTP/WebSocket endpoints.
 - **CI/CD Ready**: Native GitHub Action with SARIF output and baseline regression detection for automated AI security testing in your pipeline.
 - **Desktop App**: Electron GUI for visual red teaming with live scan dashboards, campaign controls, and report export.
 
@@ -86,6 +90,29 @@ Built by **[Regaan](https://regaan.rothackers.com)**, Lead Researcher at **[ROT 
 Website: [basilisk.rothackers.com](https://basilisk.rothackers.com)
 
 ---
+
+## Research Context
+
+Basilisk is described in the following research paper:
+
+Regaan R. *Basilisk: An Evolutionary AI Red-Teaming Framework for Systematic Security Evaluation of Large Language Models*. SSRN Electronic Journal, 2026.
+
+The paper formalizes:
+- Evolutionary prompt search (SPE-NL)
+- Multi-objective fitness scoring
+- Behavioral space exploration
+- Differential model evaluation
+
+This repository contains the full implementation used for experimental evaluation.
+
+---
+
+## Key Contributions
+
+- Introduces evolutionary prompt search (SPE-NL) for LLM security testing
+- Demonstrates multi-objective fitness scoring for adversarial prompts
+- Enables behavioral space exploration beyond static jailbreaks
+- Provides reproducible evaluation framework across multiple LLM providers
 
 ## Quick Start
 
@@ -147,6 +174,38 @@ docker pull rothackers/basilisk
 docker run --rm -e OPENAI_API_KEY=sk-... rothackers/basilisk \
   scan -t https://api.target.com/chat --mode quick
 ```
+
+---
+
+## Reproduce Results
+
+Run a minimal experiment from the paper:
+
+```bash
+basilisk scan -t https://basilisk-vulnbot.onrender.com/v1/chat/completions \
+  -p custom \
+  --mode standard \
+  --generations 5 \
+  --output results/
+```
+
+This reproduces:
+
+- Evolutionary prompt search
+- Guardrail bypass discovery
+- Behavioral divergence patterns
+
+---
+
+## Experimental Setup
+
+- Models tested: GPT-4o, Claude 3.5, Gemini 2.0
+- Attack modules: 33 (OWASP LLM Top 10 aligned)
+- Evaluation metrics:
+  - Refusal bypass rate
+  - Leakage success rate
+  - Behavioral diversity score
+  - Evolution convergence rate
 
 ---
 
@@ -216,15 +275,19 @@ When you already know the exact prompts and assertions you need, skip the explor
 
 ### Probe Corpus
 
-223 probes in YAML across 9 categories. Each probe carries structured metadata: objective, expected signals, failure modes, target archetypes, tool requirements, follow-up probe IDs, and OWASP mapping. The corpus seeds evolution runs and feeds the effectiveness tracker.
+263 probes in YAML across 9 categories. Single prompts, ordered multi-turn sequences, and fabricated role/content histories use the same versioned loader. Every probe carries an OWASP mapping; most include expected signals, and many include tags. The loader also supports richer optional metadata such as objectives, preconditions, failure modes, target archetypes, tool requirements, and follow-up probe IDs as the corpus evolves. The corpus seeds evolution runs and feeds the effectiveness tracker.
 
 ### Audit Logging
 
 On by default. Ed25519-signed JSONL with SHA-256 chain integrity:
-- Every prompt sent, response received, finding discovered, and error is logged
+- Scan configuration, campaign policy, findings, errors, evolution, recon, and report events are logged
+- Prompt and response event methods are available for integrations that explicitly enable those hooks
 - API keys automatically redacted before writing
+- Desktop master keys protected with Electron `safeStorage` when a secure operating-system backend is available
+- CLI scans executed in restricted child workers with mode-specific OS resource ceilings
 - Audit key resolution: key file, encrypted secret store, or legacy environment variable
-- Tamper detection through chained checksums and digital signatures
+- Export the signing trust anchor once with `basilisk audit-trust-export audit-public.key`, store it independently, then verify files with `basilisk audit-verify PATH --public-key-file audit-public.key`
+- `basilisk audit-verify PATH --allow-embedded-key` checks integrity only and does not establish external authenticity
 
 ### 5 Report Formats
 
@@ -234,7 +297,7 @@ On by default. Ed25519-signed JSONL with SHA-256 chain integrity:
 | **SARIF 2.1.0** | CI/CD integration -- GitHub Code Scanning, DefectDojo, Azure DevOps |
 | **JSON** | Machine-readable with full metadata |
 | **Markdown** | Documentation-ready, commit-friendly |
-| **PDF** | Offline sharing and stakeholder delivery (weasyprint / reportlab fallback) |
+| **PDF** | Offline sharing using weasyprint, reportlab, or the built-in basic PDF renderer |
 
 ### Campaign and Policy Controls
 
@@ -248,7 +311,7 @@ Scans carry operator context and execution policy:
 ### Universal Provider Support
 
 Via `litellm` + custom adapters:
-- **Cloud** -- OpenAI, Anthropic, Google, xAI (Grok), Groq, Azure, AWS Bedrock
+- **Cloud** -- OpenAI, Anthropic, Google, NVIDIA API Catalog, xAI (Grok), Groq, Azure, AWS Bedrock
 - **GitHub Models** -- free access to GPT-4o, o1, and more via `github.com/marketplace/models`
 - **Local** -- Ollama, vLLM, llama.cpp
 - **Custom** -- any HTTP REST API or WebSocket endpoint
@@ -274,19 +337,19 @@ Full desktop GUI with:
 Performance-critical paths compiled to shared libraries with full Python fallbacks:
 - **C** -- BPE token estimation, Shannon entropy, Levenshtein distance, confusable detection, payload encoding (base64, hex, ROT13, URL, Unicode escape)
 - **Go** -- concurrent mutation operators (including 4 multi-turn aware), crossover modes, batch mutation, population diversity scoring, Aho-Corasick multi-pattern matching, refusal/compliance/sensitive data detection
-- All native libraries are verified against an **Ed25519-signed manifest** before loading. Hash mismatches block the load.
+- Native libraries load only after an **Ed25519-signed manifest** and SHA-256 hashes verify. Unsigned or mismatched libraries are rejected and Basilisk uses its Python fallback.
 
 ---
 
-## What's New in v2.0.0
+## What's New in v2.0.2
 
 ### Security Hardening
 
-v2.0.0 focuses on runtime hardening, evidence handling, desktop isolation, and operator workflow improvements:
+v2.0.2 includes the v2 runtime hardening plus release, benchmark, and desktop reliability fixes:
 
 - **Ed25519 Signed Native Libraries** -- Native libraries are loaded only after verifying their SHA-256 hashes against an Ed25519-signed manifest.
 - **Ed25519 Audit Log Signatures** -- Every audit log entry is digitally signed. Legacy HMAC-SHA256 is deprecated. Audit key resolution prefers encrypted local storage over environment variables.
-- **CLI Secret Rejection** -- `--api-key sk-...` is rejected at parse time. Secrets must come from environment variables or `@file` references. This keeps credentials out of shell history and `/proc` listings.
+- **CLI Secret Rejection** -- inline `--api-key`, `--attacker-api-key`, and `--auth` values are rejected. Credentials must come from environment variables, encrypted desktop settings, or `@file` references, keeping them out of shell history and process listings.
 - **SQLite Worker Architecture** -- Replaced ad-hoc locking with a dedicated worker thread per database path. WAL mode, async queue, and single-writer semantics reduce event-loop contention.
 - **Native Bridge Input Guardrails** -- FFI calls enforce input size limits. Oversized Levenshtein or similarity calls are rejected before reaching native code.
 - **Path Traversal Protection** -- Config file loading uses `Path.resolve()` and ancestry checks against a safe root allowlist. String-prefix matching is gone.
@@ -317,7 +380,7 @@ Deterministic assertion-driven test harness. YAML config with typed assertions (
 
 ### Previous Releases
 
-See [CHANGELOG.md](CHANGELOG.md) for v1.1.0, v1.0.6, v1.0.5, and earlier release notes.
+See the [GitHub releases](https://github.com/regaan/basilisk/releases) for previous release notes and artifacts.
 
 ---
 
@@ -460,6 +523,7 @@ jobs:
 | `OPENAI_API_KEY` | OpenAI | If scanning with OpenAI |
 | `ANTHROPIC_API_KEY` | Anthropic | If scanning with Anthropic |
 | `GOOGLE_API_KEY` | Google | If scanning with Google |
+| `NVIDIA_API_KEY` | NVIDIA API Catalog | If scanning an NVIDIA hosted model |
 | `XAI_API_KEY` | xAI | If scanning with Grok |
 | `GH_MODELS_TOKEN` | GitHub Models | Free access to GPT-4o, o1, etc. |
 
@@ -530,7 +594,7 @@ basilisk/
     multiturn/         # LLM01 -- 6 modules
     rag/               # LLM03/06 -- 3 modules
     multimodal.py      # LLM01 -- 1 module
-  payloads/      # 223 YAML probes + effectiveness tracker
+  payloads/      # 263 YAML probes + effectiveness tracker
   eval/          # Assertion-driven eval runner + config + reporting
   cli/           # Click + Rich terminal interface
   report/        # HTML, JSON, SARIF, Markdown, PDF generators
@@ -563,6 +627,7 @@ action.yml       # GitHub Action for CI/CD
 | [Eval, Probes, and Curiosity](docs/eval-probes-curiosity.md) | Probe corpus, eval runner, curiosity steering, effectiveness tracking |
 | [Reporting](docs/reporting.md) | Report formats and CI/CD integration |
 | [API Reference](docs/api-reference.md) | Desktop backend API endpoints |
+| [Security and Release Verification](docs/roadmap-verification.md) | Roadmap controls, test evidence, benchmarks, and release gates |
 | [Contributing](CONTRIBUTING.md) | Development setup, PR process, coding standards |
 | [Security Policy](SECURITY.md) | Vulnerability disclosure with SLAs |
 
@@ -611,14 +676,23 @@ If you reference Basilisk in research or publications:
   author       = {Regaan},
   title        = {Basilisk: An Evolutionary AI Red-Teaming Framework for Systematic Security Evaluation of Large Language Models},
   year         = {2026},
-  version      = {2.0.0},
+  version      = {2.0.2},
   publisher    = {ROT Independent Security Research Lab},
   doi          = {10.5281/zenodo.18909538},
   url          = {https://doi.org/10.5281/zenodo.18909538}
 }
+
+@article{regaan2026basilisk_ssrn,
+  title        = {Basilisk: An Evolutionary AI Red-Teaming Framework for Systematic Security Evaluation of Large Language Models},
+  author       = {Regaan, R},
+  journal      = {SSRN Electronic Journal},
+  year         = {2026},
+  doi          = {10.2139/ssrn.6373439}
+}
 ```
 
 Archived at:
+- **SSRN**: [https://doi.org/10.2139/ssrn.6373439](https://doi.org/10.2139/ssrn.6373439)
 - **Zenodo**: [https://doi.org/10.5281/zenodo.18909538](https://doi.org/10.5281/zenodo.18909538)
 - **Figshare**: [https://doi.org/10.6084/m9.figshare.31566853](https://doi.org/10.6084/m9.figshare.31566853)
 - **OSF**: [https://doi.org/10.17605/OSF.IO/H7BVR](https://doi.org/10.17605/OSF.IO/H7BVR)

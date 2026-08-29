@@ -1,6 +1,6 @@
 {
     "name": "basilisk-desktop",
-    "version": "2.0.0",
+    "version": "2.0.2",
     "description": "Basilisk — AI Red Teaming Desktop Application",
     "homepage": "https://github.com/regaan/basilisk",
     "repository": {
@@ -11,7 +11,8 @@
     "scripts": {
         "start": "electron .",
         "dev": "electron .",
-        "test:e2e": "node --test tests/e2e-smoke.js",
+        "test:e2e": "node --test tests/backend-env.test.js tests/e2e-smoke.js",
+        "benchmark": "node ../benchmarks/desktop/run.js",
         "dist": "electron-builder",
         "build": "electron-builder",
         "build:linux": "electron-builder --linux",
@@ -31,13 +32,12 @@
     "license": "AGPL-3.0",
     "type": "commonjs",
     "devDependencies": {
-        "@electron/notarize": "^2.5.0",
-        "electron": "^28.0.0",
-        "electron-builder": "^24.9.1"
+        "@electron/notarize": "3.1.1",
+        "electron": "43.2.0",
+        "electron-builder": "26.15.3"
     },
     "dependencies": {
-        "electron-store": "^8.1.0",
-        "electron-updater": "^6.3.9"
+        "electron-updater": "6.8.9"
     },
     "build": {
         "appId": "com.rothackers.basilisk",
@@ -58,8 +58,7 @@
         },
         "win": {
             "target": "nsis",
-            "icon": "build/icon.ico",
-            "publisherName": "Rot Hackers"
+            "icon": "build/icon.ico"
         },
         "mac": {
             "target": "dmg",
@@ -93,6 +92,7 @@
         },
         "files": [
             "main.js",
+            "backend-env.js",
             "preload.js",
             "src/**/*"
         ],

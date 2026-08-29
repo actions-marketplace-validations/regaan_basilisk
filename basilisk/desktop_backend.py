@@ -17,7 +17,10 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from basilisk import __version__
 from basilisk.api import eval as eval_api
+from basilisk.api import auth as auth_api
+from basilisk.api import benchmark as benchmark_api
 from basilisk.api import modules as modules_api
 from basilisk.api import reports as reports_api
 from basilisk.api import scan as scan_api
@@ -55,7 +58,7 @@ def create_app(*, enable_docs: bool | None = None) -> FastAPI:
     docs = _docs_enabled(default=False) if enable_docs is None else enable_docs
     app = FastAPI(
         title="Basilisk Desktop Backend",
-        version="2.0.0",
+        version=__version__,
         docs_url="/docs" if docs else None,
         redoc_url="/redoc" if docs else None,
         openapi_url="/openapi.json" if docs else None,
@@ -78,6 +81,9 @@ def create_app(*, enable_docs: bool | None = None) -> FastAPI:
     )
 
     app.include_router(scan_api.router)
+    app.include_router(auth_api.router)
+    if os.environ.get("BASILISK_E2E") == "1":
+        app.include_router(benchmark_api.router)
     app.include_router(sessions_api.router)
     app.include_router(modules_api.router)
     app.include_router(reports_api.router)

@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Basilisk v2.0.0 — PyInstaller spec for the desktop backend sidecar binary.
+# Basilisk v2.0.2 — PyInstaller spec for the desktop backend sidecar binary.
 # Bundles the full backend: core engine, attack modules (9 categories, 33 sub-modules),
 # evolution engine (SPE-NL + cache, diversity, intent), providers, recon, payloads,
 # reports, CLI, and all deps.
@@ -53,9 +53,17 @@ a = Analysis(
         'basilisk.core.models',
         'basilisk.runtime',
         'basilisk.runtime.orchestrator',
+        'basilisk.runtime.destination_policy',
+        'basilisk.runtime.request_engine',
+        'basilisk.runtime.isolation',
+        'basilisk.runtime.scan_worker',
 
         # ── v2.0 Platform Modules ──
         'basilisk.core.audit',
+        'basilisk.core.redaction',
+        'basilisk.core.reproducibility',
+        'basilisk.core.verification',
+        'basilisk.auth_testing',
         'basilisk.differential',
         'basilisk.posture',
         'basilisk.core.secrets',
@@ -160,7 +168,9 @@ a = Analysis(
         'basilisk.providers.base',
         'basilisk.providers.litellm_adapter',
         'basilisk.providers.custom_http',
+        'basilisk.providers.limits',
         'basilisk.providers.websocket',
+        'basilisk.providers.nvidia',
 
         # ── Recon ──
         'basilisk.recon',
@@ -180,6 +190,7 @@ a = Analysis(
         # ── CLI ──
         'basilisk.cli',
         'basilisk.cli.main',
+        'basilisk.cli.encoding',
         'basilisk.cli.scan',
         'basilisk.cli.utils',
         'basilisk.cli.recon',
@@ -240,14 +251,12 @@ a = Analysis(
         'sklearn.metrics',
         'sklearn.metrics.pairwise',
 
-        # ── pkg_resources / setuptools chain (jaraco crash fix) ──
-        'pkg_resources',
+        # ── Keyring/importlib metadata support ──
         'jaraco',
         'jaraco.text',
         'jaraco.functools',
         'jaraco.context',
         'importlib_metadata',
-        'setuptools',
     ],
     hookspath=[],
     hooksconfig={},
@@ -260,6 +269,10 @@ a = Analysis(
         'scipy',
         'pytest',
         'pyinstaller',
+        # Build-only packages. Bundling pkg_resources activates a PyInstaller
+        # runtime hook that is incompatible with current setuptools on macOS.
+        'pkg_resources',
+        'setuptools',
         'pip',
     ],
     noarchive=False,
